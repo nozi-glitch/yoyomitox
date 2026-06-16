@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YOYOMITOX × NOZI STUDIO Partnership Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --nozi-blue: #3775bb;
+            --bg-sand: #f5f4f2;
+            --text-dark: #231815;
+            --border-gray: #e2e8f0;
+        }
+        body {
+            background-color: var(--bg-sand);
+            color: var(--text-dark);
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .dashboard-card {
+            background: #ffffff;
+            border: 1px solid var(--border-gray);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            border-radius: 12px;
+            transition: all 0.2s ease-in-out;
+        }
+        .dashboard-card:hover {
+            box-shadow: 0 8px 24px rgba(55, 117, 187, 0.08);
+            border-color: var(--nozi-blue);
+        }
+        .status-badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 9999px;
+        }
+        .status-complete { background-color: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+        .status-ongoing { background-color: #f0f9ff; color: #075985; border: 1px solid #bae6fd; }
+        
+        /* 모바일 터치 대응 스위치 스타일 */
+        .option-checkbox:checked + .checkbox-label {
+            border-color: var(--nozi-blue);
+            background-color: #f7fafc;
+        }
+
+        @media print {
+            body { background: white; }
+            .no-print { display: none !important; }
+            .print-layout { width: 100% !important; max-width: none !important; box-shadow: none !important; border: none !important; padding: 0 !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-24 lg:pb-8">
+
+    <!-- Top Navigation (Non-printable) -->
+    <header class="bg-white border-b border-slate-200 py-4 px-4 sticky top-0 z-50 no-print">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="text-[10px] tracking-wider bg-[#3775bb] text-white font-black px-2.5 py-0.5 rounded">NOZI PARTNER</span>
+                <h1 class="text-base font-black tracking-tight text-[#231815]">요요미톡스 파트너 관리 포털</h1>
+            </div>
+            <div class="text-xs font-bold text-emerald-600 flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+                협력사 우대 적용 중
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-6 space-y-8">
+        
+        <!-- Welcome Banner (Non-printable) -->
+        <section class="bg-white rounded-2xl p-6 md:p-8 border border-slate-200/80 shadow-sm relative overflow-hidden no-print">
+            <div class="relative z-10 space-y-2">
+                <p class="text-xs font-bold text-[#3775bb] uppercase tracking-widest">Premium Partner Portal</p>
+                <h2 class="text-2xl md:text-3xl font-black text-[#231815] tracking-tight">요요미톡스 × 노지스튜디오</h2>
+                <p class="text-sm text-slate-500 max-w-2xl leading-relaxed">
+                    요요미톡스 전용 마케팅 관리 포털입니다. 기계약된 완료/진행 사업 범위의 세부 사항 확인 및 추가 위탁 용역에 대한 실시간 단가 시뮬레이션을 모바일에서 편리하게 확인하실 수 있습니다.
+                </p>
+            </div>
+            <div class="absolute right-4 bottom-4 opacity-5 hidden md:block">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-32 w-32" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+            </div>
+        </section>
+
+        <!-- Current Contract Tracker Section -->
+        <section class="space-y-4 no-print">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-1">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-5 bg-[#3775bb] rounded-full"></span>
+                    <h3 class="text-lg font-black text-[#231815]">기계약 및 진행 프로젝트 범위</h3>
+                </div>
+                <span class="text-xs text-slate-400">※ 각 카드의 [상세 범위]를 선택하면 포함/제외 항목이 상세히 조회됩니다.</span>
+            </div>
+
+            <!-- Grid Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Project 1 -->
+                <div class="dashboard-card p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="status-badge status-complete">완료</span>
+                            <span class="text-xs font-bold text-slate-400">NZ-P-01</span>
+                        </div>
+                        <h4 class="font-extrabold text-base text-[#231815] mb-1">브랜드 포스터 3종</h4>
+                        <p class="text-xs text-slate-500 mb-1">단순 제품, 이벤트, 홍보 포스터 등</p>
+                        <p class="text-[11px] font-bold text-[#3775bb]">계약일: 2026.05.24</p>
+                    </div>
+                    <div class="border-t border-slate-100 mt-4 pt-3 flex justify-between items-center">
+                        <span class="text-sm font-black text-[#231815]">₩600,000</span>
+                        <button onclick="openScopeModal('poster')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs px-3 py-1.5 rounded-lg font-extrabold transition-all">상세 범위</button>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="dashboard-card p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="status-badge status-complete">완료</span>
+                            <span class="text-xs font-bold text-slate-400">NZ-P-02</span>
+                        </div>
+                        <h4 class="font-extrabold text-base text-[#231815] mb-1">외부 시트지 & 간판</h4>
+                        <p class="text-xs text-slate-500 mb-1">경주 매장 외부 시뮬레이션 가공 3종</p>
+                        <p class="text-[11px] font-bold text-[#3775bb]">계약일: 2026.06.02</p>
+                    </div>
+                    <div class="border-t border-slate-100 mt-4 pt-3 flex justify-between items-center">
+                        <span class="text-sm font-black text-[#231815]">₩500,000</span>
+                        <button onclick="openScopeModal('exterior')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs px-3 py-1.5 rounded-lg font-extrabold transition-all">상세 범위</button>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="dashboard-card p-5 flex flex-col justify-between border-blue-100 bg-blue-50/10">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="status-badge status-ongoing">진행중</span>
+                            <span class="text-xs font-bold text-blue-500">NZ-P-03</span>
+                        </div>
+                        <h4 class="font-extrabold text-base text-[#231815] mb-1">공식 웹사이트 제작</h4>
+                        <p class="text-xs text-slate-500 mb-1">아임웹 빌더 기반 기획/구축 및 PG 연동</p>
+                        <p class="text-[11px] font-bold text-[#3775bb]">계약일: 2026.04.05</p>
+                    </div>
+                    <div class="border-t border-slate-100 mt-4 pt-3 flex justify-between items-center">
+                        <span class="text-sm font-black text-[#3775bb]">₩3,300,000</span>
+                        <button onclick="openScopeModal('website')" class="bg-[#3775bb]/10 hover:bg-[#3775bb]/20 text-[#3775bb] text-xs px-3 py-1.5 rounded-lg font-extrabold transition-all">상세 범위</button>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="dashboard-card p-5 flex flex-col justify-between border-blue-100 bg-blue-50/10">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="status-badge status-ongoing">진행중</span>
+                            <span class="text-xs font-bold text-blue-500">NZ-P-04</span>
+                        </div>
+                        <h4 class="font-extrabold text-base text-[#231815] mb-1">패키지 시스템 디자인</h4>
+                        <p class="text-xs text-slate-500 mb-1">메인 패키지 1종 및 세트 설계 3종</p>
+                        <p class="text-[11px] font-bold text-[#3775bb]">계약일: 2026.04.05</p>
+                    </div>
+                    <div class="border-t border-slate-100 mt-4 pt-3 flex justify-between items-center">
+                        <span class="text-sm font-black text-[#3775bb]">₩3,600,000</span>
+                        <button onclick="openScopeModal('package')" class="bg-[#3775bb]/10 hover:bg-[#3775bb]/20 text-[#3775bb] text-xs px-3 py-1.5 rounded-lg font-extrabold transition-all">상세 범위</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Configuration Panel & Dynamic Simulator -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 no-print">
+            
+            <!-- Left Side: Interactive Selection (7 Cols) -->
+            <div class="lg:col-span-7 space-y-4">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-5 bg-[#3775bb] rounded-full"></span>
+                    <h3 class="text-lg font-black text-[#231815]">추가 위탁 품목 단가 시뮬레이션</h3>
+                </div>
+
+                <div class="bg-white border border-slate-200/80 rounded-2xl p-4 md:p-6 space-y-4 shadow-sm">
+                    <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">추가 구성 옵션 (중복 선택 가능)</p>
+                    
+                    <div class="space-y-3" id="estimator-items-container">
+                        <!-- Dynamic items will be generated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Real-time calculation Desktop (5 Cols - Hidden on mobile) -->
+            <div class="lg:col-span-5 space-y-4 hidden lg:block">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-5 bg-[#3775bb] rounded-full"></span>
+                    <h3 class="text-lg font-black text-[#231815]">선택 사양 정산 대시보드</h3>
+                </div>
+
+                <div class="bg-white border border-[#3775bb] rounded-2xl p-6 shadow-sm space-y-6 sticky top-24">
+                    <div class="border-b border-slate-100 pb-3">
+                        <p class="text-xs text-[#3775bb] font-bold uppercase tracking-widest">Real-time Invoice Summary</p>
+                        <h4 class="text-base font-black text-[#231815] mt-1">선택 위탁 옵션 내역</h4>
+                    </div>
+
+                    <!-- Selected Items list -->
+                    <ul class="text-sm divide-y divide-slate-100 space-y-2 max-h-[220px] overflow-y-auto pr-1" id="selected-items-summary">
+                        <li class="text-slate-400 text-center py-6 text-xs">체크된 품목이 없습니다. 왼쪽에서 위탁을 원하시는 항목을 터치해 선택해 주세요.</li>
+                    </ul>
+
+                    <!-- Pricing Math -->
+                    <div class="space-y-3 text-sm border-t border-slate-100 pt-4">
+                        <div class="flex justify-between text-slate-500">
+                            <span>정상가 총합액</span>
+                            <span id="price-original" class="line-through">₩0</span>
+                        </div>
+                        <div class="flex justify-between text-slate-900 font-bold">
+                            <span>협력사 우대 공급가액</span>
+                            <span id="price-supply" class="text-slate-900 font-black">₩0</span>
+                        </div>
+                        <div class="flex justify-between text-slate-500">
+                            <span>부가가치세 (VAT 10%)</span>
+                            <span id="price-vat">₩0</span>
+                        </div>
+                        <div class="flex justify-between text-base font-black border-t-2 border-dashed border-slate-200 pt-3 text-[#231815]">
+                            <span>최종 정산 합계 (VAT포함)</span>
+                            <span class="text-[#3775bb] text-xl" id="price-total">₩0</span>
+                        </div>
+                    </div>
+
+                    <!-- Custom Quote Generator Buttons -->
+                    <button onclick="scrollToQuote()" class="w-full bg-[#3775bb] hover:bg-[#2c5f99] text-white py-3.5 rounded-xl font-bold text-xs transition-all tracking-wide shadow-md">
+                        📋 하단 정식 규격 견적서로 생성하기
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Printable Document View (Hidden by default, shown nicely or for Print) -->
+        <section id="printable-quote-section" class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 md:p-10 print-layout space-y-8 transition-all">
+            <!-- Header row -->
+            <div class="flex justify-between items-start border-b border-slate-100 pb-5">
+                <div>
+                    <p class="text-[10px] tracking-widest text-[#3775bb] font-bold uppercase mb-1">Partnership Service Quotation</p>
+                    <h2 class="text-xl md:text-2xl font-black text-[#231815] tracking-tight">요요미톡스 추가 용역 서비스 견적서</h2>
+                    <p class="text-xs text-blue-600 font-bold mt-1">★ 아임웹 공식 파트너쉽 우대 특별 할인가 즉시 적용 완료</p>
+                </div>
+                <div class="text-right">
+                    <span class="inline-block bg-blue-50 text-[#3775bb] border border-blue-100 text-xs font-bold px-3 py-1 rounded">정식 승인 견적서</span>
+                    <p class="text-[10px] text-slate-400 mt-2">No. NZ-YY-2026-0616</p>
+                </div>
+            </div>
+
+            <!-- Client Info Board -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                <div class="bg-slate-50 p-4 rounded-xl space-y-2">
+                    <p><span class="text-slate-400 inline-block w-20">견적 대상</span> <strong class="text-slate-900">요요미톡스 (YOYOMITOX) 귀하</strong></p>
+                    <p><span class="text-slate-400 inline-block w-20">발행 일자</span> <span class="text-slate-700 font-medium">2026년 06월 16일</span></p>
+                    <p><span class="text-slate-400 inline-block w-20">유효 기한</span> <span class="text-slate-700">발행일로부터 14일 이내</span></p>
+                    <p><span class="text-slate-400 inline-block w-20">담당 제안자</span> <span class="text-slate-700 font-semibold">노지스튜디오 디렉터 옥수진</span></p>
+                </div>
+                <div class="border border-slate-100 p-4 rounded-xl space-y-1.5 text-xs">
+                    <p class="font-bold text-[#3775bb] mb-1">[공급자 정보 (노지스튜디오)]</p>
+                    <p><span class="text-slate-400 inline-block w-16">등록번호</span> <span class="font-bold text-slate-800">501-36-25101</span></p>
+                    <p><span class="text-slate-400 inline-block w-16">대표자</span> <span class="text-slate-700">옥수진</span></p>
+                    <p><span class="text-slate-400 inline-block w-16">연락처</span> <span class="text-slate-700">010-3494-6451 / 0507-1317-6451</span></p>
+                    <p><span class="text-slate-400 inline-block w-16">정산계좌</span> <span class="text-slate-700 font-semibold">토스뱅크 1002-4565-0858</span></p>
+                </div>
+            </div>
+
+            <!-- Table of selected options -->
+            <div class="space-y-3">
+                <div class="border-b-2 border-slate-900 pb-2 flex justify-between items-center">
+                    <h4 class="font-black text-sm text-slate-900">선택 위탁 옵션 세부 내역</h4>
+                    <span class="text-[10px] text-slate-400 font-bold uppercase">Itemized Pricing</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs border-collapse min-w-[500px]">
+                        <thead>
+                            <tr class="bg-[#231815] text-white font-bold">
+                                <th class="px-4 py-3 rounded-l">선택 위탁 과업 종류 및 구성 상세</th>
+                                <th class="px-4 py-3 text-center" style="width: 15%;">수량/범위</th>
+                                <th class="px-4 py-3 text-right" style="width: 18%;">정상단가</th>
+                                <th class="px-4 py-3 text-right rounded-r" style="width: 18%;">협력사 할인가</th>
+                            </tr>
+                        </thead>
+                        <tbody id="printable-quote-tbody" class="divide-y divide-slate-100">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Calculation Output Box -->
+            <div class="bg-[#fcfbf9] p-5 rounded-xl flex justify-between items-center border border-amber-200/50">
+                <div class="text-[11px] text-slate-400 space-y-1">
+                    <p>• 총 정상가 합산액: <span id="print-calc-orig" class="line-through">₩0</span></p>
+                </div>
+                <div class="text-right">
+                    <p class="text-[11px] text-slate-500 font-bold">공급가액 및 세액 합계 (VAT 포함)</p>
+                    <p class="text-xl font-black text-[#3775bb] mt-1" id="print-calc-total">₩0</p>
+                </div>
+            </div>
+
+            <!-- Print View Rules & Conditions -->
+            <div class="text-[11px] text-slate-500 space-y-2.5 leading-relaxed border-t border-slate-100 pt-6">
+                <p class="font-bold text-slate-800">• 서비스 공급 조건 안내 (과업 범위 획정 규정)</p>
+                <p class="pl-2">1. <strong>인쇄/소재/시공 실비 제외 조항:</strong> 디자인 기획 및 데이터 생성 이외의 모든 물리적 제작 실비(인쇄 대행 공장가, 지관통 배송비, 시트지 감리 시공비 등)는 본 산정 금액에서 완전 제외되며, 요청 시 실비 청구됩니다.</p>
+                <p class="pl-2">2. <strong>추가 피드백 조항:</strong> 본 견적에 따른 시안 제작 과정에서 최초 확정 지시 사양을 벗어나는 추가 페이지 생성이나 3회 초과 전면 레이아웃 재수정의 경우, 별도의 설계 비용이 실비 산출되어 부가됩니다.</p>
+                <p class="pl-2">3. <strong>광고 미디어 예산 규정:</strong> 검색 키워드 및 SNS 소셜 채널 타겟 마케팅 광고 진행 시 매달 국세청 홈택스에 납부 및 매체사에 소요되는 실제 매체 광고 선급비용은 상기 대행 수수료와는 성격이 엄격히 별개입니다.</p>
+            </div>
+
+            <!-- Foot Signature -->
+            <div class="text-center pt-6 border-t border-slate-100">
+                <p class="text-xs text-slate-400 mb-2">Visual & Creative Solution Director</p>
+                <p class="font-extrabold text-slate-800 text-sm">NOZI STUDIO (옥수진)</p>
+            </div>
+
+            <!-- Actions to Print (Non-printable) -->
+            <div class="flex justify-center pt-2 no-print">
+                <button onclick="window.print()" class="bg-[#3775bb] hover:bg-[#2c5f99] text-white px-8 py-3.5 rounded-full shadow-md font-bold text-xs flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                    </svg>
+                    정식 견적서 인쇄 및 PDF로 저장하기
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scope Details Modal (Non-printable) -->
+    <div id="scope-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden no-print">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 relative space-y-6">
+            <button onclick="closeScopeModal()" class="absolute right-5 top-5 text-slate-400 hover:text-slate-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            
+            <div class="border-b border-slate-100 pb-3">
+                <span id="modal-project-code" class="text-[10px] text-[#3775bb] font-bold tracking-widest uppercase">NZ-P-00</span>
+                <h3 id="modal-project-title" class="text-lg font-black text-[#231815] mt-1">프로젝트 명칭</h3>
+            </div>
+
+            <!-- Includes and Excludes Split Board -->
+            <div class="grid grid-cols-1 gap-4 text-xs">
+                <!-- Includes -->
+                <div class="bg-emerald-50/40 p-4 rounded-xl border border-emerald-100">
+                    <p class="font-bold text-emerald-800 mb-2 flex items-center gap-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                        기계약 포함 범위 (업무 명세)
+                    </p>
+                    <ul id="modal-includes-list" class="text-slate-600 space-y-1.5 pl-4 list-disc">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+
+                <!-- Excludes -->
+                <div class="bg-red-50/40 p-4 rounded-xl border border-red-100">
+                    <p class="font-bold text-red-800 mb-2 flex items-center gap-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" /></svg>
+                        기계약 완전 제외 범위 (추가금 대상)
+                    </p>
+                    <ul id="modal-excludes-list" class="text-slate-600 space-y-1.5 pl-4 list-disc">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-2">
+                <button onclick="closeScopeModal()" class="w-full bg-[#231815] hover:bg-slate-800 text-white font-bold text-xs py-3.5 rounded-xl transition-all">
+                    확인 및 닫기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile-only Floating Bottom Action Bar (Non-printable) -->
+    <div class="fixed bottom-0 left-0 right-0 bg-slate-900 text-white p-4 flex justify-between items-center z-40 lg:hidden no-print shadow-2xl border-t border-slate-800">
+        <div>
+            <p class="text-[10px] text-slate-400 font-bold uppercase">선택 옵션 합계 (VAT포함)</p>
+            <p class="text-lg font-black text-[#3775bb]" id="mobile-price-total">₩0</p>
+        </div>
+        <button onclick="scrollToQuote()" class="bg-[#3775bb] text-white px-5 py-3 rounded-xl font-bold text-xs shadow-md">
+            📄 견적서 출력
+        </button>
+    </div>
+
+    <!-- Script with Data and Engine -->
+    <script>
+        // All options database (Updated with Original and Partner Discount values)
+        const ESTIMATOR_OPTIONS = [
+            {
+                id: "web-page-add",
+                name: "홈페이지 페이지 단위 추가 빌드",
+                category: "웹 구축 연장",
+                desc: "아임웹 스토리텔링 전용 랜딩 페이지 또는 브랜드 마케팅 상설 페이지 디자인 및 연동 추가",
+                priceOriginal: 250000,
+                pricePartner: 150000,
+                unit: "페이지당",
+                quantity: 1,
+                hasQuantity: true
+            },
+            {
+                id: "naver-place",
+                name: "네이버 스마트 플레이스 입점 및 최적화",
+                category: "온라인 채널 세팅",
+                desc: "매장 위치 검색 최적화, 공식 이미지 리터칭 등록, 예약 시스템 구축 및 메뉴 인프라 세팅",
+                priceOriginal: 500000,
+                pricePartner: 300000,
+                unit: "초기 1회",
+                quantity: 1,
+                hasQuantity: false
+            },
+            {
+                id: "naver-store",
+                name: "네이버 스마트스토어 개설 및 패키징 연동",
+                category: "커머스 확장",
+                desc: "스마트스토어 비주얼 스킨 기획(UI), 상품 상세 설명 템플릿 제작 및 기본 베스트 5종 등록 대행",
+                priceOriginal: 1200000,
+                pricePartner: 800000,
+                unit: "초기 1회",
+                quantity: 1,
+                hasQuantity: false
+            },
+            {
+                id: "naver-ads",
+                name: "네이버 검색 키워드/플레이스 광고 대행",
+                category: "온라인 광고 대행",
+                desc: "노출 가성비 최적화 타겟 키워딩 설계, 주간 경쟁 입찰 모니터링 및 실시간 예산 관리 (광고 실비는 매체사 별도 결제)",
+                priceOriginal: 500000,
+                pricePartner: 300000,
+                unit: "월 대행료",
+                quantity: 1,
+                hasQuantity: true
+            },
+            {
+                id: "sns-marketing-basic",
+                name: "SNS 마케팅 연간 기본 관리 (인스타그램)",
+                category: "월간 채널 대행",
+                desc: "월 6~8건 기획 및 촬영 디자인 업로드 대행, 릴스 숏폼 포함, 계약 시 초기 채널 비주얼 디자인 무료 세팅 지원",
+                priceOriginal: 2500000,
+                pricePartner: 1800000,
+                unit: "월 요금",
+                quantity: 1,
+                hasQuantity: false
+            },
+            {
+                id: "sns-marketing-global",
+                name: "글로벌 채널 확장 팩 (틱톡/샤오홍슈 등)",
+                category: "월간 채널 대행",
+                desc: "타겟 국가(영어, 중국어, 일본어 등) 전문 번역 텍스트 가공 처리 및 해당 채널 동시 롤링 노출 관리",
+                priceOriginal: 500000,
+                pricePartner: 300000,
+                unit: "채널당 월 추가",
+                quantity: 1,
+                hasQuantity: true
+            },
+            {
+                id: "brand-strategy-book",
+                name: "브랜드 소개서 제작 (20P 기본)",
+                category: "기획 연출물",
+                desc: "세계관 구축 기획 가미, 브랜드 스토어 설명회 및 바이어 제시용 카달로그/브로슈어 양식 PDF 및 인쇄용 완성형 제작",
+                priceOriginal: 2000000,
+                pricePartner: 1500000,
+                unit: "1식",
+                quantity: 1,
+                hasQuantity: false
+            }
+        ];
+
+        // Core Contract Database for Scope Prevension Modal
+        const CONTRACT_SCOPES = {
+            poster: {
+                code: "NZ-P-01",
+                title: "브랜드 포스터 3종 패키지 (계약일: 2026.05.24)",
+                includes: [
+                    "단순 제품 포스터 (A2 기준) 기획 및 이미지 최적화 편집 1건",
+                    "프로모션 / 브랜드 이벤트 기획 홍보 포스터 (A2 기준) 1건",
+                    "하이엔드 체험/화보형 홍보 포스터 (A2 기준) 1건",
+                    "A2 제작 대상 원본에 대한 A3 리사이징 조치 서비스 제공"
+                ],
+                excludes: [
+                    "인쇄 종이 수량에 따른 공장 실물 인쇄비 및 배송 물류 실비",
+                    "기획 방향의 완전 선회에 따른 3차 초과 시안 수정 및 구조 변경",
+                    "액자 구매, 현장 타설 거치용 구조물 구매 등 일체의 오프라인 하드웨어"
+                ]
+            },
+            exterior: {
+                code: "NZ-P-02",
+                title: "경주 매장 외부 시트지 및 간판 디자인 (계약일: 2026.06.02)",
+                includes: [
+                    "경주 신규 가맹점용 외부 시트지 원본 그래픽 기획 1건",
+                    "매장 전면 비주얼 통일감 확보를 위한 시안 3종 제안 및 관리",
+                    "제조 대행업체 및 출력 대행사 전달용 칼선 파일 검수 및 변형 피드백 지원"
+                ],
+                excludes: [
+                    "실물 랩핑 시공비, 시트 소재 가공 출력 단가 일체",
+                    "현장 실측 불이행 및 오차에 따른 원단 재생산 책임 비용",
+                    "간판 지지 철골 제작 및 크레인 고공 인건비"
+                ]
+            },
+            website: {
+                code: "NZ-P-03",
+                title: "아임웹 공식 웹사이트 제작 (계약일: 2026.04.05)",
+                includes: [
+                    "스토리텔링 기반 공식 메인 디자인 및 핵심 가독성 UI/UX 설계",
+                    "쇼핑몰 결제 PG 연동, 간편 결제 인터페이스 구현",
+                    "독립형 도메인 네임서버 세팅 및 구글/네이버 기본 SEO(검색 최적화) 등록",
+                    "초기 아임웹 어드민 관리 가이드 문서 제공"
+                ],
+                excludes: [
+                    "아임웹 호스팅 플랫폼 정기 월간/연간 사용료",
+                    "외부 PG 카드 가맹 수수료 및 가입비",
+                    "구글/네이버 유료 쇼핑 상단 노출 키워드 광고 입찰비",
+                    "최초 기획 범위를 벗어나는 임의 커스텀 웹 서브 페이지 디자인 무한 생성 요청"
+                ]
+            },
+            package: {
+                code: "NZ-P-04",
+                title: "패키지 시스템 구축 디자인 (계약일: 2026.04.05)",
+                includes: [
+                    "메인 핵심 크림/앰플용 단품 전용 패키지 칼선 구조 설계 1건",
+                    "선물용 하이엔드 기프트 세트 패키지 레이아웃 기획 및 컨설팅",
+                    "브랜드 통합 쇼핑백 사이즈 규격 최적화(2종 규격)",
+                    "메인 기획 기반 3종 베리에이션 디자인 파일 전달"
+                ],
+                excludes: [
+                    "목업(Mock-up) 샘플 실제 상자 타발기 제작 실비",
+                    "박스 전면 금박, 형압, 실크인쇄 처리를 위한 목형 동판 제작 실비",
+                    "패키징 내부 크래들 종이 고정 패드 실물 제작 설계 및 대행 생산비"
+                ]
+            }
+        };
+
+        // State Store
+        let activeSelectedItems = {};
+
+        // Start Up Engine
+        window.onload = function() {
+            renderEstimatorItems();
+            updateCalculations();
+        };
+
+        // Render option checkboxes
+        function renderEstimatorItems() {
+            const container = document.getElementById('estimator-items-container');
+            container.innerHTML = "";
+
+            ESTIMATOR_OPTIONS.forEach(item => {
+                const isSelected = activeSelectedItems[item.id] !== undefined;
+                const qtyVal = isSelected ? activeSelectedItems[item.id].quantity : item.quantity;
+
+                const itemHTML = `
+                    <div class="relative rounded-xl border-2 transition-all duration-150 ${isSelected ? 'border-[#3775bb] bg-[#3775bb]/5' : 'border-slate-200 bg-white hover:border-slate-300'}">
+                        <input type="checkbox" id="chk-${item.id}" ${isSelected ? 'checked' : ''} onchange="toggleItemSelection('${item.id}')" 
+                            class="absolute top-5 left-4 w-5 h-5 rounded text-[#3775bb] focus:ring-[#3775bb] border-slate-300 z-10 option-checkbox cursor-pointer">
+                        
+                        <label for="chk-${item.id}" class="block p-4 pl-12 cursor-pointer select-none">
+                            <div class="flex flex-col sm:flex-row justify-between items-start gap-3">
+                                <div class="space-y-1">
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <span class="text-[9px] font-black bg-blue-100 text-[#3775bb] px-2 py-0.5 rounded">${item.category}</span>
+                                        <h5 class="text-sm font-black text-[#231815]">${item.name}</h5>
+                                    </div>
+                                    <p class="text-xs text-slate-500 leading-relaxed">${item.desc}</p>
+                                </div>
+                                
+                                <div class="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end border-t sm:border-t-0 border-slate-100 pt-3 sm:pt-0">
+                                    <div class="text-left sm:text-right">
+                                        <span class="text-[9px] text-slate-400 block">${item.unit}</span>
+                                        <div class="flex items-center gap-1.5 flex-wrap">
+                                            <span class="text-xs text-slate-400 line-through">₩${item.priceOriginal.toLocaleString()}</span>
+                                            <span class="text-sm font-black text-[#3775bb]">₩${item.pricePartner.toLocaleString()}</span>
+                                        </div>
+                                    </div>
+                                    
+                                    ${item.hasQuantity ? `
+                                        <div class="flex items-center gap-1 bg-white border border-slate-200 rounded-lg p-1" onclick="event.preventDefault();">
+                                            <button onclick="changeQty('${item.id}', -1)" ${!isSelected ? 'disabled' : ''} class="w-6 h-6 rounded bg-slate-50 text-xs font-bold hover:bg-slate-100 transition-all text-slate-600 disabled:opacity-30">-</button>
+                                            <span class="text-xs font-black w-6 text-center ${!isSelected ? 'text-slate-400' : 'text-slate-900'}">${qtyVal}</span>
+                                            <button onclick="changeQty('${item.id}', 1)" ${!isSelected ? 'disabled' : ''} class="w-6 h-6 rounded bg-slate-50 text-xs font-bold hover:bg-slate-100 transition-all text-slate-600 disabled:opacity-30">+</button>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', itemHTML);
+            });
+        }
+
+        // Toggle checkbox logic
+        function toggleItemSelection(id) {
+            const chk = document.getElementById(`chk-${id}`);
+            const item = ESTIMATOR_OPTIONS.find(o => o.id === id);
+
+            if (chk && chk.checked) {
+                activeSelectedItems[id] = {
+                    ...item,
+                    quantity: item.quantity
+                };
+            } else {
+                delete activeSelectedItems[id];
+            }
+
+            renderEstimatorItems();
+            updateCalculations();
+        }
+
+        // Change quantity values
+        function changeQty(id, direction) {
+            if (!activeSelectedItems[id]) return;
+            
+            let newQty = activeSelectedItems[id].quantity + direction;
+            if (newQty < 1) newQty = 1;
+
+            activeSelectedItems[id].quantity = newQty;
+            renderEstimatorItems();
+            updateCalculations();
+        }
+
+        // Run Pricing Maths and Update DOM (Discount removed, direct Partner Price applied)
+        function updateCalculations() {
+            let totalOriginal = 0;
+            let totalPartner = 0;
+
+            const selectedKeys = Object.keys(activeSelectedItems);
+            const summaryContainer = document.getElementById('selected-items-summary');
+            const printTableBody = document.getElementById('printable-quote-tbody');
+
+            summaryContainer.innerHTML = "";
+            printTableBody.innerHTML = "";
+
+            if (selectedKeys.length === 0) {
+                summaryContainer.innerHTML = `<li class="text-slate-400 text-center py-6 text-xs">체크된 품목이 없습니다. 왼쪽에서 위탁을 원하시는 항목을 터치해 선택해 주세요.</li>`;
+                printTableBody.innerHTML = `<tr><td colspan="4" class="px-4 py-8 text-center text-slate-400 text-xs">시뮬레이터에서 선택한 품목이 여기에 실시간으로 구성됩니다.</td></tr>`;
+                
+                // Reset numeric displays
+                document.getElementById('price-original').innerText = "₩0";
+                document.getElementById('price-supply').innerText = "₩0";
+                document.getElementById('price-vat').innerText = "₩0";
+                document.getElementById('price-total').innerText = "₩0";
+                document.getElementById('mobile-price-total').innerText = "₩0";
+
+                document.getElementById('print-calc-orig').innerText = "₩0";
+                document.getElementById('print-calc-total').innerText = "₩0";
+                return;
+            }
+
+            // Calculate loop
+            selectedKeys.forEach(key => {
+                const selected = activeSelectedItems[key];
+                const itemCostOriginal = selected.priceOriginal * selected.quantity;
+                const itemCostPartner = selected.pricePartner * selected.quantity;
+                
+                totalOriginal += itemCostOriginal;
+                totalPartner += itemCostPartner;
+
+                // 1. Render for right dashboard box
+                const sumItemHTML = `
+                    <li class="flex justify-between items-center py-2.5 text-sm text-[#231815]">
+                        <div class="flex-1 pr-2">
+                            <p class="font-extrabold text-xs">${selected.name}</p>
+                            <span class="text-[10px] text-slate-400 font-medium">${selected.hasQuantity ? `${selected.quantity} ${selected.unit}` : '1식 기획'}</span>
+                        </div>
+                        <span class="font-black text-slate-800 text-xs">₩${itemCostPartner.toLocaleString()}</span>
+                    </li>
+                `;
+                summaryContainer.insertAdjacentHTML('beforeend', sumItemHTML);
+
+                // 2. Render for Printable Invoice Table
+                const printItemHTML = `
+                    <tr>
+                        <td class="px-4 py-3.5">
+                            <span class="font-extrabold text-slate-800 text-xs">${selected.name}</span><br>
+                            <span class="text-[10px] text-slate-400 font-normal leading-relaxed block mt-0.5">${selected.desc}</span>
+                        </td>
+                        <td class="px-4 py-3.5 text-center text-slate-700 font-bold">${selected.hasQuantity ? `${selected.quantity} ${selected.unit.replace('당', '')}` : '1 식'}</td>
+                        <td class="px-4 py-3.5 text-right text-slate-400 line-through">₩${itemCostOriginal.toLocaleString()}</td>
+                        <td class="px-4 py-3.5 text-right text-[#3775bb] font-black">₩${itemCostPartner.toLocaleString()}</td>
+                    </tr>
+                `;
+                printTableBody.insertAdjacentHTML('beforeend', printItemHTML);
+            });
+
+            // Math execution
+            const vatAmt = totalPartner * 0.10;
+            const totalAmt = totalPartner + vatAmt;
+
+            // DOM update (Desktop summary)
+            document.getElementById('price-original').innerText = `₩${totalOriginal.toLocaleString()}`;
+            document.getElementById('price-supply').innerText = `₩${totalPartner.toLocaleString()}`;
+            document.getElementById('price-vat').innerText = `₩${vatAmt.toLocaleString()}`;
+            document.getElementById('price-total').innerText = `₩${totalAmt.toLocaleString()}`;
+            
+            // Mobile bottom bar total
+            document.getElementById('mobile-price-total').innerText = `₩${totalAmt.toLocaleString()}`;
+
+            // Print document display update
+            document.getElementById('print-calc-orig').innerText = `₩${totalOriginal.toLocaleString()}`;
+            document.getElementById('print-calc-total').innerText = `₩${totalAmt.toLocaleString()} (부가세 ₩${vatAmt.toLocaleString()} 포함)`;
+        }
+
+        // Auto Smooth Scroll to Printable Quote
+        function scrollToQuote() {
+            const el = document.getElementById('printable-quote-section');
+            el.scrollIntoView({ behavior: 'smooth' });
+            
+            // Visual pulse effect
+            el.classList.add('ring-4', 'ring-[#3775bb]/20');
+            setTimeout(() => {
+                el.classList.remove('ring-4', 'ring-[#3775bb]/20');
+            }, 1200);
+        }
+
+        // Scope Modal Handler
+        function openScopeModal(projectKey) {
+            const data = CONTRACT_SCOPES[projectKey];
+            if (!data) return;
+
+            document.getElementById('modal-project-code').innerText = data.code;
+            document.getElementById('modal-project-title').innerText = data.title;
+
+            // Render Includes
+            const incList = document.getElementById('modal-includes-list');
+            incList.innerHTML = "";
+            data.includes.forEach(inc => {
+                incList.insertAdjacentHTML('beforeend', `<li>${inc}</li>`);
+            });
+
+            // Render Excludes
+            const excList = document.getElementById('modal-excludes-list');
+            excList.innerHTML = "";
+            data.excludes.forEach(exc => {
+                excList.insertAdjacentHTML('beforeend', `<li>${exc}</li>`);
+            });
+
+            document.getElementById('scope-modal').classList.remove('hidden');
+        }
+
+        function closeScopeModal() {
+            document.getElementById('scope-modal').classList.add('hidden');
+        }
+    </script>
+
+</body>
+</html>
